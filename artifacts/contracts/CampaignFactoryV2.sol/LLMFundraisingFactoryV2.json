@@ -512,7 +512,7 @@
   "linkReferences": {},
   "deployedLinkReferences": {},
   "immutableReferences": {
-    "10434": [
+    "13041": [
       {
         "length": 32,
         "start": 369
@@ -522,7 +522,7 @@
         "start": 2406
       }
     ],
-    "10436": [
+    "13043": [
       {
         "length": 32,
         "start": 330
@@ -536,7 +536,7 @@
         "start": 2439
       }
     ],
-    "10438": [
+    "13045": [
       {
         "length": 32,
         "start": 504
@@ -546,13 +546,13 @@
         "start": 2473
       }
     ],
-    "10440": [
+    "13047": [
       {
         "length": 32,
         "start": 426
       }
     ],
-    "10442": [
+    "13049": [
       {
         "length": 32,
         "start": 465
@@ -564,5 +564,5 @@
     ]
   },
   "inputSourceName": "project/contracts/CampaignFactoryV2.sol",
-  "buildInfoId": "solc-0_8_31-ddd709c6321a7caea7aa820d300e174e80aec207"
+  "buildInfoId": "solc-0_8_31-51885ddbd3a9e009982888c5d77e20bc4d698ad8"
 }

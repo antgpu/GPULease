@@ -15,7 +15,7 @@ export interface ICampaignMetadataRenderer$Type {
   readonly deployedLinkReferences: {};
   readonly immutableReferences: {};
   readonly inputSourceName: "project/contracts/Campaign.sol";
-  readonly buildInfoId: "solc-0_8_31-08ce86b766f570d5acefb22734298834f9d37752";
+  readonly buildInfoId: "solc-0_8_31-51885ddbd3a9e009982888c5d77e20bc4d698ad8";
 };
 
 export interface ICampaignParticipantRegistry$Type {
@@ -29,7 +29,7 @@ export interface ICampaignParticipantRegistry$Type {
   readonly deployedLinkReferences: {};
   readonly immutableReferences: {};
   readonly inputSourceName: "project/contracts/Campaign.sol";
-  readonly buildInfoId: "solc-0_8_31-08ce86b766f570d5acefb22734298834f9d37752";
+  readonly buildInfoId: "solc-0_8_31-51885ddbd3a9e009982888c5d77e20bc4d698ad8";
 };
 
 export interface IGPULeaseWallet$Type {
@@ -43,7 +43,7 @@ export interface IGPULeaseWallet$Type {
   readonly deployedLinkReferences: {};
   readonly immutableReferences: {};
   readonly inputSourceName: "project/contracts/Campaign.sol";
-  readonly buildInfoId: "solc-0_8_31-08ce86b766f570d5acefb22734298834f9d37752";
+  readonly buildInfoId: "solc-0_8_31-51885ddbd3a9e009982888c5d77e20bc4d698ad8";
 };
 
 export interface LLMFundraising$Type {
@@ -57,7 +57,7 @@ export interface LLMFundraising$Type {
   readonly deployedLinkReferences: {};
   readonly immutableReferences: {};
   readonly inputSourceName: "project/contracts/Campaign.sol";
-  readonly buildInfoId: "solc-0_8_31-08ce86b766f570d5acefb22734298834f9d37752";
+  readonly buildInfoId: "solc-0_8_31-51885ddbd3a9e009982888c5d77e20bc4d698ad8";
 };
 
 import "hardhat/types/artifacts";

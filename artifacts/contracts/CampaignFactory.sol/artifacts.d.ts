@@ -15,7 +15,7 @@ export interface LLMFundraisingFactory$Type {
   readonly deployedLinkReferences: {};
   readonly immutableReferences: {"12626":[{"length":32,"start":494},{"length":32,"start":1227}],"12629":[{"length":32,"start":436},{"length":32,"start":1261}],"12631":[{"length":32,"start":629},{"length":32,"start":1297}],"12633":[{"length":32,"start":551}],"12635":[{"length":32,"start":590},{"length":32,"start":1137}]};
   readonly inputSourceName: "project/contracts/CampaignFactory.sol";
-  readonly buildInfoId: "solc-0_8_31-08ce86b766f570d5acefb22734298834f9d37752";
+  readonly buildInfoId: "solc-0_8_31-51885ddbd3a9e009982888c5d77e20bc4d698ad8";
 };
 
 import "hardhat/types/artifacts";

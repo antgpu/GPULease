@@ -12,6 +12,7 @@
     "deploy:base:verifier": "hardhat run scripts/deploy-verifier.ts --network base",
     "deploy:base:factory": "hardhat run scripts/deploy-campaign-factory.ts --network base",
     "deploy:base:v2": "hardhat run scripts/deploy-v2-base.ts --network base",
+    "deploy:base:v2-inference": "hardhat run scripts/upgrade-v2-inference-base.ts --network base",
     "deploy:base:campaign-v2": "hardhat run scripts/deploy-campaign-v2-base.ts --network base",
     "snapshot:base:v1": "hardhat run scripts/snapshot-v1-balances.ts",
     "migrate:base:v1-v2": "hardhat run scripts/migrate-v1-to-v2-base.ts --network base",

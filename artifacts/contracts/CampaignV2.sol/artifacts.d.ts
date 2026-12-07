@@ -15,7 +15,7 @@ export interface IGPULeaseWalletV2Campaign$Type {
   readonly deployedLinkReferences: {};
   readonly immutableReferences: {};
   readonly inputSourceName: "project/contracts/CampaignV2.sol";
-  readonly buildInfoId: "solc-0_8_31-ddd709c6321a7caea7aa820d300e174e80aec207";
+  readonly buildInfoId: "solc-0_8_31-51885ddbd3a9e009982888c5d77e20bc4d698ad8";
 };
 
 export interface LLMFundraisingV2$Type {
@@ -29,7 +29,7 @@ export interface LLMFundraisingV2$Type {
   readonly deployedLinkReferences: {};
   readonly immutableReferences: {};
   readonly inputSourceName: "project/contracts/CampaignV2.sol";
-  readonly buildInfoId: "solc-0_8_31-ddd709c6321a7caea7aa820d300e174e80aec207";
+  readonly buildInfoId: "solc-0_8_31-51885ddbd3a9e009982888c5d77e20bc4d698ad8";
 };
 
 import "hardhat/types/artifacts";

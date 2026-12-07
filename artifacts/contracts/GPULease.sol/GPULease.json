@@ -1001,7 +1001,7 @@
   "linkReferences": {},
   "deployedLinkReferences": {},
   "immutableReferences": {
-    "14210": [
+    "14230": [
       {
         "length": 32,
         "start": 880
@@ -1033,5 +1033,5 @@
     ]
   },
   "inputSourceName": "project/contracts/GPULease.sol",
-  "buildInfoId": "solc-0_8_31-08ce86b766f570d5acefb22734298834f9d37752"
+  "buildInfoId": "solc-0_8_31-51885ddbd3a9e009982888c5d77e20bc4d698ad8"
 }

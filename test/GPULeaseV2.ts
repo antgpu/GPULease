@@ -280,4 +280,65 @@ describe("GPULease V2 account-ID accounting", function () {
     expect(await wallet.spendableBalance(userId)).to.be.gt(10n * unit);
     expect(await token.balanceOf(wallet.target)).to.equal(await wallet.accountedBalance());
   });
+
+  it("atomically debits inference credits and credits the fixed treasury", async () => {
+    const paymentId = ethers.keccak256(ethers.toUtf8Bytes("inference-payment-1"));
+    await wallet.fundBonusPool(30n * unit);
+    await wallet.grantBonus(userId, 30n * unit);
+    await wallet.connect(payer).depositFor(userId, 80n * unit);
+
+    const payment = lease.debitForInference(paymentId, userId, 70n * unit);
+    await expect(payment)
+      .to.emit(lease, "InferenceDebited")
+      .withArgs(paymentId, userId, 70n * unit, 70n * unit, 0);
+
+    expect(await wallet.withdrawableBalance(userId)).to.equal(10n * unit);
+    expect(await wallet.bonusBalance(userId)).to.equal(30n * unit);
+    expect(await wallet.withdrawableBalance(treasuryId)).to.equal(70n * unit);
+    expect(await lease.inferencePaymentProcessed(paymentId)).to.equal(true);
+    expect(await token.balanceOf(wallet.target)).to.equal(await wallet.accountedBalance());
+    expect(await wallet.accountedBalance()).to.equal(110n * unit);
+  });
+
+  it("restricts inference debits and prevents duplicate payment processing", async () => {
+    const paymentId = ethers.keccak256(ethers.toUtf8Bytes("inference-payment-2"));
+    await wallet.connect(payer).depositFor(userId, 100n * unit);
+
+    await expect(
+      lease.connect(relayer).debitForInference(paymentId, userId, 40n * unit),
+    ).to.be.revertedWith("not inference operator");
+
+    await expect(lease.setInferenceOperator(relayer.address))
+      .to.emit(lease, "InferenceOperatorUpdated")
+      .withArgs(owner.address, relayer.address);
+    await lease.connect(relayer).debitForInference(paymentId, userId, 40n * unit);
+
+    await expect(
+      lease.connect(relayer).debitForInference(paymentId, userId, 40n * unit),
+    ).to.be.revertedWith("payment already processed");
+    expect(await wallet.withdrawableBalance(userId)).to.equal(60n * unit);
+    expect(await wallet.withdrawableBalance(treasuryId)).to.equal(40n * unit);
+  });
+
+  it("rejects invalid inference payments without changing balances", async () => {
+    const paymentId = ethers.keccak256(ethers.toUtf8Bytes("inference-payment-3"));
+    await wallet.connect(payer).depositFor(userId, 25n * unit);
+
+    await expect(
+      lease.debitForInference(ethers.ZeroHash, userId, unit),
+    ).to.be.revertedWith("zero payment id");
+    await expect(
+      lease.debitForInference(paymentId, userId, 0),
+    ).to.be.revertedWith("zero amount");
+    await expect(
+      lease.debitForInference(paymentId, userId, 26n * unit),
+    ).to.be.revertedWith("insufficient balance");
+    await expect(
+      lease.debitForInference(paymentId, treasuryId, unit),
+    ).to.be.revertedWith("treasury account");
+
+    expect(await lease.inferencePaymentProcessed(paymentId)).to.equal(false);
+    expect(await wallet.withdrawableBalance(userId)).to.equal(25n * unit);
+    expect(await wallet.withdrawableBalance(treasuryId)).to.equal(0);
+  });
 });

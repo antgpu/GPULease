@@ -58,6 +58,7 @@ contract GPULeaseV2 is Ownable {
     IGPULeaseReferralV2 public referralManager;
     bytes32 public treasuryId;
     address public settlementOperator;
+    address public inferenceOperator;
 
     mapping(bytes32 => uint256[]) public userActiveLeases;
     mapping(bytes32 => uint256) public userFeePercentage;
@@ -69,6 +70,7 @@ contract GPULeaseV2 is Ownable {
     mapping(uint256 => LeaseReferralInfo) public leaseReferralInfo;
     mapping(uint256 => LeaseSettlement) public leaseSettlements;
     mapping(uint256 => uint256) public leaseActivationTime;
+    mapping(bytes32 => bool) public inferencePaymentProcessed;
 
     uint256 public leaseCount;
     uint256 public platformFeePercentage = 10;
@@ -79,6 +81,14 @@ contract GPULeaseV2 is Ownable {
     event ReferralManagerUpdated(address indexed previousManager, address indexed newManager);
     event TreasuryUpdated(bytes32 indexed previousTreasuryId, bytes32 indexed newTreasuryId);
     event SettlementOperatorUpdated(address indexed previousOperator, address indexed newOperator);
+    event InferenceOperatorUpdated(address indexed previousOperator, address indexed newOperator);
+    event InferenceDebited(
+        bytes32 indexed paymentId,
+        bytes32 indexed accountId,
+        uint256 amount,
+        uint256 cashAmount,
+        uint256 bonusAmount
+    );
     event LeaseStarted(
         uint256 indexed leaseId,
         bytes32 indexed userId,
@@ -107,12 +117,21 @@ contract GPULeaseV2 is Ownable {
         _;
     }
 
+    modifier onlyInferenceOperator() {
+        require(
+            msg.sender == owner() || msg.sender == inferenceOperator,
+            "not inference operator"
+        );
+        _;
+    }
+
     constructor(address wallet_, bytes32 treasuryId_) Ownable(msg.sender) {
         require(wallet_ != address(0), "zero wallet");
         require(treasuryId_ != bytes32(0), "zero treasury");
         wallet = GPULeaseWalletV2(wallet_);
         treasuryId = treasuryId_;
         settlementOperator = msg.sender;
+        inferenceOperator = msg.sender;
     }
 
     function setPlatformFee(uint256 feePercentage) external onlyOwner {
@@ -154,6 +173,33 @@ contract GPULeaseV2 is Ownable {
         require(newSettlementOperator != address(0), "zero settlement operator");
         emit SettlementOperatorUpdated(settlementOperator, newSettlementOperator);
         settlementOperator = newSettlementOperator;
+    }
+
+    function setInferenceOperator(address newInferenceOperator) external onlyOwner {
+        require(newInferenceOperator != address(0), "zero inference operator");
+        emit InferenceOperatorUpdated(inferenceOperator, newInferenceOperator);
+        inferenceOperator = newInferenceOperator;
+    }
+
+    /// @notice Pays for off-chain inference credits from an on-chain account
+    /// balance. The immutable payment ID makes backend retries idempotent, and
+    /// the proceeds can only be credited to the configured treasury account.
+    function debitForInference(
+        bytes32 paymentId,
+        bytes32 accountId,
+        uint256 amount
+    ) external onlyInferenceOperator returns (uint256 cashUsed, uint256 bonusUsed) {
+        require(paymentId != bytes32(0), "zero payment id");
+        _requireAccount(accountId);
+        require(amount > 0, "zero amount");
+        require(accountId != treasuryId, "treasury account");
+        require(!inferencePaymentProcessed[paymentId], "payment already processed");
+
+        inferencePaymentProcessed[paymentId] = true;
+        cashUsed = amount;
+        wallet.debitBalance(accountId, amount);
+        wallet.creditBalance(treasuryId, amount);
+        emit InferenceDebited(paymentId, accountId, amount, cashUsed, bonusUsed);
     }
 
     function feePercentageForUser(bytes32 accountId) public view returns (uint256) {
