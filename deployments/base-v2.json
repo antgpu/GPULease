@@ -10,8 +10,8 @@
   "settlementOperator": "0x4833566a2cdF9e12785A1A58610Ff10847E2eE26",
   "wallet": "0x68300FD5580DD4246fA158Cc390383b01B21cB80",
   "walletDeploymentTx": "0xb93f561de9ddf489cbd823b2a1cfe4ec9742a4f699fbbabdc23d842c4de31df7",
-  "lease": "0x82Fbbf1B587e322Ffab55B8BA0356ad93528467d",
-  "leaseDeploymentTx": "0xc9521aaa4fdd510602bc2783824f612ba9a7ed004a7b6217322168115d42f35b",
+  "lease": "0x8ceC0ac96cC3688978ccf57D1768caBf75477A26",
+  "leaseDeploymentTx": "0xa9e9485f4fb805d4c4911594731d8ea6141ed62ad60e7d61aa86229cbd3e3619",
   "referral": "0x732Dc19CB5c518FC1822C1acDC5327E40cB9BED1",
   "referralDeploymentTx": "0x88f8df9b704b9e7905c126378740188768faf8dfe11e616f022b5da846e16582",
   "setLeaseManagerTx": "0x3e4f8712998c16db7ea444d863a1067525b35c815d688c3e16903865801dd62d",
@@ -23,5 +23,24 @@
   "campaignMetadataRenderer": "0x48a862d4ca9aE88699251B38097064B8967F405c",
   "campaignFeeRecipient": "0x80CFfF5C710E3e21050AaB272201B574a53A66B3",
   "campaignDeploymentBlock": 59069210,
-  "campaignSourceVerification": "Sourcify full match"
+  "campaignSourceVerification": "Sourcify full match",
+  "leaseHistory": [
+    {
+      "address": "0x82Fbbf1B587e322Ffab55B8BA0356ad93528467d",
+      "deploymentTx": "0xc9521aaa4fdd510602bc2783824f612ba9a7ed004a7b6217322168115d42f35b",
+      "replacedAt": "2026-12-07T11:22:47.427Z",
+      "finalLeaseCount": "17"
+    }
+  ],
+  "leaseDeploymentBlock": 67260940,
+  "previousLease": "0x82Fbbf1B587e322Ffab55B8BA0356ad93528467d",
+  "previousLeaseCount": "17",
+  "inferenceOperator": "0x4833566a2cdF9e12785A1A58610Ff10847E2eE26",
+  "leaseManagerUpgradeTx": "0xd8af08e7322617e213e2cd54b7aa74a99746a7114b94e10d9cae6b11eedf9d8d",
+  "leaseManagerUpgradeBlock": 67260956,
+  "leaseConfigurationTxs": {
+    "setReferralManager": "0xf618b47fac45ff69aa1ca72aef1c7580ab133a73f1fc40b5dbceed2b74dfda0f"
+  },
+  "upgradedAt": "2026-12-07T11:22:47.427Z",
+  "leaseSourceVerification": "Sourcify full match"
 }

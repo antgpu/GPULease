@@ -42,6 +42,8 @@ async function main() {
     lease.referralManager(),
     lease.treasuryId(),
     lease.settlementOperator(),
+    lease.inferenceOperator(),
+    lease.inferencePaymentProcessed(ethers.ZeroHash),
     referral.owner(),
     factory.owner(),
     factory.gpuLeaseWallet(),
@@ -61,6 +63,8 @@ async function main() {
     referralManager,
     treasuryId,
     settlementOperator,
+    inferenceOperator,
+    zeroPaymentProcessed,
     referralOwner,
     factoryOwner,
     factoryWallet,
@@ -78,6 +82,7 @@ async function main() {
     ["lease wallet", leaseWallet, deployment.wallet],
     ["lease referral", referralManager, deployment.referral],
     ["settlement operator", settlementOperator, deployment.settlementOperator],
+    ["inference operator", inferenceOperator, deployment.inferenceOperator],
     ["referral owner", referralOwner, deployment.deployer],
     ["factory owner", factoryOwner, deployment.deployer],
     ["factory wallet", factoryWallet, deployment.wallet],
@@ -96,6 +101,9 @@ async function main() {
   }
   if (accounted !== tokenBalance) {
     throw new Error(`wallet insolvent: accounted=${accounted} token=${tokenBalance}`);
+  }
+  if (zeroPaymentProcessed) {
+    throw new Error("zero inference payment ID must never be processed");
   }
 
   for (const [label, address] of [
@@ -120,6 +128,7 @@ async function main() {
     campaignImplementation: deployment.campaignImplementationV2,
     tokenBalance: tokenBalance.toString(),
     accountedBalance: accounted.toString(),
+    inferenceOperator,
     status: "ok",
   }, null, 2));
 }
